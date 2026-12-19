@@ -1,6 +1,5 @@
 import base64
 import html
-import inspect
 import io
 import json
 import os
@@ -53,6 +52,7 @@ REMBG_MODEL = os.getenv("REMBG_MODEL", "u2net").strip()
 REMBG_THREADS = max(1, int(os.getenv("REMBG_THREADS", "1")))
 _rembg_session = None
 _rembg_lock = threading.Lock()
+_rembg_infer_lock = threading.Lock()
 
 
 def get_rembg_session():
@@ -62,7 +62,8 @@ def get_rembg_session():
     with _rembg_lock:
         if _rembg_session is None:
             import onnxruntime as ort
-            from rembg import new_session
+            import rembg.bg as rembg_bg
+            from rembg import sessions as rembg_sessions
 
             options = ort.SessionOptions()
             options.enable_cpu_mem_arena = False
@@ -71,10 +72,16 @@ def get_rembg_session():
             options.inter_op_num_threads = 1
             options.execution_mode = ort.ExecutionMode.ORT_SEQUENTIAL
             options.graph_optimization_level = ort.GraphOptimizationLevel.ORT_ENABLE_BASIC
-            kwargs = {}
-            if "sess_opts" in inspect.signature(new_session).parameters:
-                kwargs["sess_opts"] = options
-            _rembg_session = new_session(REMBG_MODEL, **kwargs)
+
+            session_classes = getattr(rembg_bg, "sessions_class", None) or getattr(
+                rembg_sessions, "sessions_class", []
+            )
+            session_class = next(
+                (cls for cls in session_classes if cls.name() == REMBG_MODEL), None
+            )
+            if session_class is None:
+                raise ValueError(f"Unsupported rembg model: {REMBG_MODEL}")
+            _rembg_session = session_class(REMBG_MODEL, options)
     return _rembg_session
 
 GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/interactions"
@@ -927,7 +934,9 @@ def separate_background(request: SeparateBackgroundRequest):
     _, image = decode_image(request.image)
     try:
         from rembg import remove
-        cutout = remove(image, session=get_rembg_session())
+        session = get_rembg_session()
+        with _rembg_infer_lock:
+            cutout = remove(image, session=session)
         buf = io.BytesIO()
         cutout.save(buf, format="PNG")
         b64 = base64.b64encode(buf.getvalue()).decode()
