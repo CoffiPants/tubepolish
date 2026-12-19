@@ -1,0 +1,51 @@
+services:
+  - type: web
+    name: tubepolish-api
+    runtime: python
+    plan: free
+    region: frankfurt
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT --workers 1
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.16
+      - key: REMBG_MODEL
+        value: u2netp
+      - key: REMBG_THREADS
+        value: "1"
+      - key: CORS_ORIGINS
+        value: https://tubepolish-web.onrender.com
+      - key: GEMINI_IMAGE_MODEL
+        value: gemini-nano-banana-3
+      - key: GEMINI_ANALYSIS_MODEL
+        value: gemini-3.5-flash-lite,gemini-3.1-flash-lite,gemini-2.5-flash-lite,gemini-flash-lite-latest
+      - key: CLOUDFLARE_IMAGE_MODEL
+        value: "@cf/black-forest-labs/flux-1-schnell"
+      - key: NANOBANANA_IMAGE_MODEL
+        value: gemini-nano-banana-3
+      - key: NANOBANANA_IMAGE_COST_USD
+        value: "0.02"
+      - key: IMAGE_PROVIDER
+        value: nanobanana
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: CLOUDFLARE_ACCOUNT_ID
+        sync: false
+      - key: CLOUDFLARE_API_TOKEN
+        sync: false
+      - key: NANOBANANA_API_KEY
+        sync: false
+
+  - type: web
+    name: tubepolish-web
+    runtime: static
+    rootDir: frontend
+    buildCommand: npm ci && npm run build
+    staticPublishPath: ./out
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NEXT_PUBLIC_API_URL
+        value: https://tubepolish-api.onrender.com

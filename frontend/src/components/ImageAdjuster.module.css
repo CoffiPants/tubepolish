@@ -1,0 +1,173 @@
+.panel {
+  margin-bottom: 38px;
+  padding: 18px 18px 16px;
+  border: 1px solid #e5e5e5;
+  border-radius: 20px;
+  background: #ffffff;
+}
+
+.header h2 {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.2px;
+  color: #1d1d1f;
+}
+
+.header p {
+  margin-top: 4px;
+  color: #6e6e73;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.sliders {
+  margin-top: 14px;
+  display: grid;
+  gap: 12px;
+}
+
+.slider {
+  display: block;
+}
+
+.row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  color: #424245;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.row output {
+  color: #6e6e73;
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+}
+
+.slider input[type='range'] {
+  width: 100%;
+  margin: 6px 0 0;
+  accent-color: #f56300;
+  cursor: pointer;
+}
+
+.slider input[type='range']:focus-visible {
+  outline: 2px solid #f56300;
+  outline-offset: 3px;
+}
+
+.error {
+  margin-top: 12px;
+  color: #a30024;
+  font-size: 12px;
+}
+
+.actions {
+  margin-top: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.reset,
+.apply {
+  height: 38px;
+  padding: 0 14px;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.reset {
+  border: 1px solid #d2d2d7;
+  background: transparent;
+  color: #424245;
+}
+
+.reset:hover {
+  border-color: #a8aa9f;
+  color: #1d1d1f;
+}
+
+.reset:disabled {
+  border-color: #e5e5e5;
+  color: #b9bab2;
+  cursor: not-allowed;
+}
+
+.apply {
+  border: 0;
+  background: #1d1d1f;
+  color: #ffffff;
+}
+
+.apply:hover:not(:disabled) {
+  background: #000000;
+}
+
+.apply:disabled {
+  background: #d2d2d7;
+  color: #6e6e73;
+  cursor: not-allowed;
+}
+
+@media (max-width: 560px) {
+  .panel {
+    padding: 14px;
+  }
+}
+
+.dark {
+  border-color: #3a3a3c;
+  background: #1c1c1e;
+}
+
+.dark .header h2 {
+  color: #f5f5f7;
+}
+
+.dark .header p,
+.dark .row output {
+  color: #98989d;
+}
+
+.dark .row {
+  color: #f5f5f7;
+}
+
+.dark .reset {
+  border-color: #3a3a3c;
+  color: #98989d;
+}
+
+.dark .reset:hover {
+  border-color: #3b4252;
+  color: #ffffff;
+}
+
+.dark .reset:disabled {
+  border-color: #2c2c2e;
+  color: #4b5563;
+}
+
+.dark .apply {
+  background: linear-gradient(135deg, #f56300 0%, #d94f00 100%);
+  color: #ffffff;
+}
+
+.dark .apply:hover:not(:disabled) {
+  background: linear-gradient(135deg, #ff8a3d 0%, #f56300 100%);
+}
+
+.dark .apply:disabled {
+  background: #2c2c2e;
+  color: #4b5563;
+}
+
+.dark .error {
+  color: #f87171;
+}
