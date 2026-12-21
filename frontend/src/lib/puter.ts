@@ -123,7 +123,6 @@ export interface PuterGenerateOptions {
   prompt: string;
   variants: number;
   aspectRatio?: string;
-  imageSize?: '1K' | '2K';
   referenceImage?: string | null;
 }
 
@@ -132,7 +131,7 @@ async function generateOne(puter: PuterApi, options: PuterGenerateOptions): Prom
   const request: Record<string, unknown> = {
     model: MODEL,
     ratio: { w, h },
-    quality: options.imageSize ?? '1K',
+    quality: '1K',
   };
   if (options.referenceImage) {
     request.input_image = options.referenceImage;

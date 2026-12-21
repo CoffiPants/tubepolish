@@ -1,6 +1,5 @@
 'use client';
 
-import Link from 'next/link';
 import { ChangeEvent, DragEvent, useMemo, useRef, useState } from 'react';
 import AiCreator from '@/components/AiCreator';
 import ThumbnailEditor from '@/components/ThumbnailEditor';
@@ -112,6 +111,21 @@ export default function Home() {
     setIsCreatorOpen(false);
     setCreatorPrompt(null);
     setCreatorProvider(null);
+  };
+
+  // Clicking the logo returns to the empty home screen so the person can drop
+  // a new image and type a new title. The light or dark choice is kept.
+  const resetApp = () => {
+    closeCreator();
+    setImageSrc(null);
+    setOriginalSrc(null);
+    setUndoStack([]);
+    setTitle('');
+    setActiveTab('preview');
+    setEditorKey((value) => value + 1);
+    setIsBlurred(false);
+    setIsDragging(false);
+    clearAnalysis();
   };
 
   const commitImage = (nextImage: string) => {
@@ -260,10 +274,16 @@ export default function Home() {
           data-theme={isDarkMode ? 'dark' : 'light'}
         >
           <header className={styles.header}>
-            <Link className={styles.brand} href="/" aria-label="TubePolish home">
+            <button
+              className={styles.brand}
+              type="button"
+              onClick={resetApp}
+              title="Start over"
+              aria-label="TubePolish home, start over"
+            >
               <span className={styles.brandIcon} aria-hidden="true">▶</span>
               Tube<span>Polish</span>
-            </Link>
+            </button>
             <div className={styles.headerTools}>
               <button
                 className={styles.creatorHeaderButton}
@@ -332,10 +352,16 @@ export default function Home() {
           data-theme={isDarkMode ? 'dark' : 'light'}
         >
           <header className={styles.header}>
-            <Link className={styles.brand} href="/" aria-label="TubePolish home">
+            <button
+              className={styles.brand}
+              type="button"
+              onClick={resetApp}
+              title="Start over"
+              aria-label="TubePolish home, start over"
+            >
               <span className={styles.brandIcon} aria-hidden="true">▶</span>
               Tube<span>Polish</span>
-            </Link>
+            </button>
             <div className={styles.navTabs} role="tablist" aria-label="Workspace views">
               <button
                 type="button"

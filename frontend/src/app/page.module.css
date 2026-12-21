@@ -10,13 +10,13 @@
 
 .emptyScreen,
 .previewScreen {
-  --canvas: #f5f5f7;
+  --canvas: #fafafa;
   --surface: #ffffff;
-  --surface-hover: #f0f0f2;
+  --surface-hover: #f2f2f2;
   --text: #1d1d1f;
   --muted: #6e6e73;
   --line: rgba(0, 0, 0, 0.09);
-  --soft: #f0f0f2;
+  --soft: #f2f2f2;
   --accent: #f56300;
   --accent-hover: #d94f00;
   --accent-soft: rgba(245, 99, 0, 0.09);
@@ -35,13 +35,13 @@
 
 .emptyScreen.dark,
 .previewScreen.dark {
-  --canvas: #000000;
-  --surface: #1c1c1e;
-  --surface-hover: #2c2c2e;
-  --text: #f5f5f7;
-  --muted: #98989d;
+  --canvas: #1f1f1f;
+  --surface: #262626;
+  --surface-hover: #303030;
+  --text: #fafafa;
+  --muted: #a1a1a1;
   --line: rgba(255, 255, 255, 0.13);
-  --soft: #232325;
+  --soft: #2a2a2a;
   --accent: #ff7a1a;
   --accent-hover: #ff8f3d;
   --accent-soft: rgba(255, 122, 26, 0.14);
@@ -73,7 +73,11 @@
 
 .brand {
   flex: 0 0 auto;
+  padding: 0;
+  border: 0;
+  background: none;
   color: var(--text);
+  font-family: inherit;
   font-size: 19px;
   font-weight: 600;
   letter-spacing: -0.03em;
@@ -81,6 +85,12 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
+  cursor: pointer;
+  transition: opacity 140ms ease;
+}
+
+.brand:hover {
+  opacity: 0.75;
 }
 
 .brandIcon {

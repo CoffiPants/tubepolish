@@ -82,7 +82,6 @@ const AiCreator = ({
   );
   const [prompt, setPrompt] = useState(initialPrompt ?? '');
   const [variants, setVariants] = useState(1);
-  const [imageSize, setImageSize] = useState<'1K' | '2K'>('1K');
   const [useReference, setUseReference] = useState(Boolean(referenceImage && (initialMode === 'edit' || !initialMode)));
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -203,7 +202,6 @@ const AiCreator = ({
           prompt: prompt.trim(),
           variants,
           aspectRatio: '16:9',
-          imageSize,
           referenceImage: isEditing ? referenceImage : null,
         });
         setResults(images);
@@ -219,7 +217,7 @@ const AiCreator = ({
           prompt: prompt.trim(),
           variants,
           aspect_ratio: '16:9',
-          image_size: imageSize,
+          image_size: '1K',
           provider: selectedProviderId,
           reference_image: isEditing ? referenceImage : null,
         }),
@@ -378,24 +376,6 @@ const AiCreator = ({
                   onClick={() => setVariants(count)}
                 >
                   {count}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <div className={styles.option}>
-            <span className={styles.label}>Resolution</span>
-            <div className={styles.segmented} role="group" aria-label="Output resolution">
-              {(['1K', '2K'] as const).map((size) => (
-                <button
-                  key={size}
-                  type="button"
-                  className={`${styles.segmentButton} ${imageSize === size ? styles.segmentActive : ''}`}
-                  aria-pressed={imageSize === size}
-                  disabled={selectedProviderId === 'cloudflare'}
-                  onClick={() => setImageSize(size)}
-                >
-                  {size}
                 </button>
               ))}
             </div>
